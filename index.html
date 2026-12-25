@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nayab Stitch | Premium Custom Tailoring</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 3D Animated Welcome Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      padding: 20px;
+      position: relative;
+    }
+
+    .badge {
+      background: rgba(212, 175, 55, 0.15);
+      color: #d4af37;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      border: 1px solid #d4af37;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f8fafc, #d4af37, #f8fafc);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      max-width: 500px;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #d4af37, #aa8220);
+      color: #0f172a;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    /* Animated 3D Tailor Icon */
+    .hero-icon {
+      font-size: 5rem;
+      margin-bottom: 15px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 35px;
+      font-size: 0.95rem;
+    }
+
+    /* Design Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover, .card.active {
+      border-color: #d4af37;
+      background: #273549;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .card .icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Color Picker */
+    .colors {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .color-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .color-circle:hover, .color-circle.active {
+      transform: scale(1.15);
+      border-color: #d4af37;
+    }
+
+    /* Live 3D Style Preview Box */
+    .preview-box {
+      background: #1e293b;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 30px;
+      border: 1px solid #334155;
+    }
+
+    .mannequin {
+      width: 140px;
+      height: 180px;
+      margin: 20px auto;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #1e3a8a; /* Default color */
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.4);
+      transition: background-color 0.4s ease;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .mannequin span {
+      font-size: 4rem;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+    }
+
+    /* Order Form */
+    .order-form {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe57;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #090d16;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Welcome Hero Section -->
+  <section class="hero">
+    <div class="hero-icon">🧵</div>
+    <div class="badge">✨ Premium Custom Tailoring</div>
+    <h1>Nayab Stitch</h1>
+    <p>اپنی پسند کا ڈیزائن اور رنگ چنیں، لائیو پری ویو دیکھیں، اور سیدھا واٹس ایپ پر اپنا آرڈر بک کروائیں۔</p>
+    <a href="#customize" class="btn-primary">ڈیزائن چنیں</a>
+  </section>
+
+  <!-- 2. Choose Design Section -->
+  <section id="customize" class="section">
+    <h2 class="section-title">1. ڈیزائن کا انتخاب کریں</h2>
+    <p class="section-subtitle">آپ کس طرح کا لباس سلوانا چاہتے ہیں؟</p>
+    <div class="grid">
+      <div class="card active" onclick="selectDesign('Shalwar Kameez', '👘', this)">
+        <span class="icon">👘</span>
+        <h3>شلوار قمیض</h3>
+      </div>
+      <div class="card" onclick="selectDesign('Waistcoat (واسکٹ)', '🦺', this)">
+        <span class="icon">🦺</span>
+        <h3>واسکٹ</h3>
+      </div>
+      <div class="card" onclick="selectDesign('Dress Shirt', '👔', this)">
+        <span class="icon">👔</span>
+        <h3>شرٹ</h3>
+      </div>
+      <div class="card" onclick="selectDesign('Pant / Trouser', '👖', this)">
+        <span class="icon">👖</span>
+        <h3>پینٹ / ٹراؤزر</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Choose Color & Live Preview Section -->
+  <section class="section">
+    <h2 class="section-title">2. رنگ چنیں اور پری ویو دیکھیں</h2>
+    <p class="section-subtitle">اپنی پسند کا رنگ کلک کریں اور نیچے لائیو ماڈل پر دیکھیں</p>
+    
+    <div class="colors">
+      <div class="color-circle active" style="background: #1e3a8a;" onclick="selectColor('Navy Blue', '#1e3a8a', this)"></div>
+      <div class="color-circle" style="background: #000000;" onclick="selectColor('Jet Black', '#000000', this)"></div>
+      <div class="color-circle" style="background: #ffffff;" onclick="selectColor('Pure White', '#ffffff', this)"></div>
+      <div class="color-circle" style="background: #14532d;" onclick="selectColor('Emerald Green', '#14532d', this)"></div>
+      <div class="color-circle" style="background: #7f1d1d;" onclick="selectColor('Maroon', '#7f1d1d', this)"></div>
+      <div class="color-circle" style="background: #d6d3d1;" onclick="selectColor('Cream / Off-White', '#d6d3d1', this)"></div>
+    </div>
+
+    <div class="preview-box">
+      <h3 style="color: #d4af37;">لائیو 3D اسٹائل پری ویو</h3>
+      <div class="mannequin" id="mannequinPreview">
+        <span id="previewIcon">👘</span>
+      </div>
+      <p id="selectionText" style="font-size: 1.1rem; font-weight: 600;">Shalwar Kameez - Navy Blue</p>
+    </div>
+  </section>
+
+  <!-- 4. Order Section -->
+  <section class="section">
+    <h2 class="section-title">3. آرڈر بک کریں</h2>
+    <p class="section-subtitle">تفصیلات لکھیں اور سیدھا واٹس ایپ پر آرڈر بھیجیں</p>
+
+    <div class="order-form">
+      <div class="form-group">
+        <label>آپ کا نام (Name)</label>
+        <input type="text" id="custName" placeholder="مثلاً: علی احمد">
+      </div>
+      <div class="form-group">
+        <label>تعداد (Quantity - کتنے بنوانے ہیں؟)</label>
+        <input type="number" id="custQty" value="1" min="1">
+      </div>
+      <div class="form-group">
+        <label>سائز یا نوٹ (Optional)</label>
+        <input type="text" id="custNote" placeholder="مثلاً: Medium سائز یا کوئی خاص ڈیزائن">
+      </div>
+      <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+        💬 واٹس ایپ پر آرڈر بھیجیں
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Nayab Stitch - Custom Tailoring</p>
+    <p>WhatsApp Order: <span id="displayPhone">+92 300 0000000</span></p>
+  </footer>
+
+  <script>
+    // آپ اپنا اصلی واٹس ایپ نمبر یہاں لکھیں (92 کے ساتھ، بغیر جمع یا سپیس کے)
+    const WHATSAPP_NUMBER = "923000000000"; 
+
+    let currentDesign = "Shalwar Kameez";
+    let currentColor = "Navy Blue";
+
+    function selectDesign(designName, icon, element) {
+      currentDesign = designName;
+      document.getElementById('previewIcon').innerText = icon;
+      updateSelectionText();
+
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    function selectColor(colorName, hexCode, element) {
+      currentColor = colorName;
+      document.getElementById('mannequinPreview').style.backgroundColor = hexCode;
+      updateSelectionText();
+
+      document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    function updateSelectionText() {
+      document.getElementById('selectionText').innerText = currentDesign + " - " + currentColor;
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById('custName').value || "Guest Customer";
+      const qty = document.getElementById('custQty').value || "1";
+      const note = document.getElementById('custNote').value || "کوئی خاص نوٹ نہیں";
+
+      const message = `Assalam-o-Alaikum Nayab Stitch!%0A%0A*نیا آرڈر:*%0A👤 نام: ${name}%0A👕 ڈیزائن: ${currentDesign}%0A🎨 رنگ: ${currentColor}%0A🔢 تعداد: ${qty}%0A📝 نوٹ: ${note}%0A%0Aبرائے مہربانی قیمت اور ٹائم بتا دیں۔`;
+
+      const url = `https://wa.me/${923402713049}?text=${message}`;
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
