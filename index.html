@@ -3,66 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nayab Stitch — Custom 3D Tailor</title>
+  <title>Nayab Stitch — Custom 3D Tailoring</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0b0b0d; color: #fff; overflow-x: hidden; }
-    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
-    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; z-index: 0; }
-    .overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.82)); z-index: 1; }
-    .card { position: relative; z-index: 2; width: 100%; max-width: 520px; background: rgba(20, 20, 24, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 24px; }
-    h1 { font-size: 1.6rem; margin-bottom: 6px; }
-    p.sub { color: #d1d5db; font-size: 0.95rem; margin-bottom: 18px; }
-    label { display: block; font-size: 0.9rem; margin: 12px 0 6px; color: #e5e7eb; }
-    select, input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.45); color: #fff; font-size: 1rem; }
-    .btn { display: block; width: 100%; text-align: center; margin-top: 18px; padding: 14px; border-radius: 12px; background: #25D366; color: #08130c; font-weight: 700; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; }
-    .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-    .showcase video { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); }
+    :root {
+      --accent: #ff6b4a;
+      --bg: #0f0f12;
+      --card: #17181d;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, color-mix(in srgb, var(--accent) 28%, transparent), var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.45s ease;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1.15rem;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .showcase {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .showcase video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .showcase-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .showcase-bar button {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .showcase-bar button.active {
+      background: var(--accent);
+      color: #0b0b0d;
+      border-color: transparent;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color 0.35s ease;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .swatch span.dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0f1014;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #25d366;
+      color: #08130c;
+      font-weight: 800;
+      font-size: 1rem;
+    }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <video src="video.mp4" autoplay muted loop playsinline></video>
-    <div class="overlay"></div>
-    <div class="card">
-      <h1>Nayab Stitch</h1>
-      <p class="sub">Custom 3D Tailor — ڈیزائن، کوانٹٹی اور آرڈر</p>
+  <div class="wrap">
+    <header>
+      <div class="brand">NAYAB STITCH</div>
+      <div class="pill">Custom 3D Tailoring</div>
+    </header>
 
-      <label for="design">ڈیزائن منتخب کریں</label>
-      <select id="design">
-        <option value="Classic Shalwar Kameez">Classic Shalwar Kameez</option>
-        <option value="Embroidered Kurta">Embroidered Kurta</option>
-        <option value="Bridal / Party Wear">Bridal / Party Wear</option>
-        <option value="Custom Stitch">Custom Stitch</option>
-      </select>
-
-      <label for="qty">کوانٹٹی (سوٹ)</label>
-      <input id="qty" type="number" min="1" value="1" />
-
-      <a id="waBtn" class="btn" href="#" target="_blank" rel="noopener">WhatsApp پر آرڈر کریں</a>
-
+    <div class="grid">
       <div class="showcase">
-        <video src="video.mp4" autoplay muted loop playsinline></video>
-        <video src="video2.mp4" autoplay muted loop playsinline></video>
+        <video id="reel" src="video.mp4" autoplay muted loop playsinline></video>
+        <div class="showcase-bar">
+          <button id="v1" class="active" onclick="setVideo('video.mp4', 'v1')">Look 01</button>
+          <button id="v2" onclick="setVideo('video2.mp4', 'v2')">Look 02</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h1 id="moodTitle">CORAL</h1>
+        <p class="sub">ڈیزائن اور رنگ منتخب کریں، کوانٹٹی لکھیں، اور سیدھا WhatsApp پر آرڈر بھیجیں۔</p>
+
+        <div class="swatches">
+          <button class="swatch" style="--c:#ff6b4a" onclick="setMood('CORAL', '#ff6b4a')">
+            <span class="dot"></span> Coral
+          </button>
+          <button class="swatch" style="--c:#2f6bff" onclick="setMood('COBALT', '#2f6bff')">
+            <span class="dot"></span> Cobalt
+          </button>
+          <button class="swatch" style="--c:#c8e632" onclick="setMood('CITRON', '#c8e632')">
+            <span class="dot"></span> Citron
+          </button>
+        </div>
+
+        <label for="design">ڈیزائن منتخب کریں</label>
+        <select id="design">
+          <option value="Classic Shalwar Kameez">Classic Shalwar Kameez</option>
+          <option value="Designer Kurta Set">Designer Kurta Set</option>
+          <option value="Bridal / Festive Stitch">Bridal / Festive Stitch</option>
+        </select>
+
+        <label for="qty">کوانٹٹی (سوٹ)</label>
+        <input id="qty" type="number" min="1" value="1" />
+
+        <a id="waOrder" class="wa-btn" href="#" target="_blank" rel="noopener">
+          WhatsApp پر آرڈر کریں
+        </a>
       </div>
     </div>
-  </section>
+  </div>
 
   <script>
-    const phone = "923487781767"; // اپنا واٹس ایپ نمبر (بغیر + کے) یہاں لکھیں
-    const designEl = document.getElementById("design");
-    const qtyEl = document.getElementById("qty");
-    const waBtn = document.getElementById("waBtn");
+    const WA_NUMBER = "923000000000"; // اپنا 92 والا نمبر یہاں رکھیں
+    let currentMood = "CORAL";
 
-    function updateLink() {
-      const qty = Math.max(1, parseInt(qtyEl.value || "1", 10));
-      const msg = `Assalam-o-Alaikum Nayab Stitch, mujhe order dena hai:%0ADesign: ${encodeURIComponent(designEl.value)}%0AQuantity: ${qty}`;
-      waBtn.href = `https://wa.me/${phone}?text=${msg}`;
+    function setMood(name, hex) {
+      currentMood = name;
+      document.documentElement.style.setProperty("--accent", hex);
+      document.getElementById("moodTitle").textContent = name;
+      updateWA();
     }
 
-    designEl.addEventListener("change", updateLink);
-    qtyEl.addEventListener("input", updateLink);
-    updateLink();
+    function setVideo(file, btnId) {
+      const video = document.getElementById("reel");
+      video.src = file;
+      video.play().catch(() => {});
+      document.getElementById("v1").classList.toggle("active", btnId === "v1");
+      document.getElementById("v2").classList.toggle("active", btnId === "v2");
+    }
+
+    function updateWA() {
+      const design = document.getElementById("design").value;
+      const qty = Math.max(1, parseInt(document.getElementById("qty").value || "1", 10));
+      const msg = `Assalam-o-Alaikum Nayab Stitch! Order Details:%0ADesign: ${encodeURIComponent(design)}%0AMood/Shade: ${encodeURIComponent(currentMood)}%0AQuantity: ${qty}`;
+      document.getElementById("waOrder").href = `https://wa.me/${923487781767}?text=${msg}`;
+    }
+
+    document.getElementById("design").addEventListener("change", updateWA);
+    document.getElementById("qty").addEventListener("input", updateWA);
+    updateWA();
   </script>
 </body>
 </html>
