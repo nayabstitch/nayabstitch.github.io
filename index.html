@@ -1,192 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Fashion & Tailor Showcase</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayab Stitch — Custom 3D Tailor</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #0b0b0d;
-      color: #ffffff;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-    }
-
-    /* हर वीडियो सेक्शन के लिए स्टाइल */
-    .video-section {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* बैकग्राउंड वीडियो */
-    .video-section video {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: translate(-50%, -50%) scale(1.1);
-      transition: transform 1.2s ease-out, opacity 1s ease-out;
-      opacity: 0.4;
-      z-index: 1;
-    }
-
-    /* जब सेक्शन स्क्रीन पर दिखेगा तो एनीमेशन */
-    .video-section.active video {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
-    }
-
-    /* वीडियो के ऊपर हल्का डार्क ओवरले ताकि टेक्स्ट साफ दिखे */
-    .overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7));
-      z-index: 2;
-    }
-
-    /* ऊपर लिखा जाने वाला टेक्स्ट कंटेंट */
-    .content {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 20px;
-      max-width: 700px;
-      opacity: 0;
-      transform: translateY(50px);
-      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .video-section.active .content {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .content h1 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    .content p {
-      font-size: clamp(1rem, 2.5vw, 1.3rem);
-      color: #e0e0e0;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 30px;
-      background: #ffffff;
-      color: #0b0b0d;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 30px;
-      letter-spacing: 1px;
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    .btn:hover {
-      transform: scale(1.06);
-      background: #f0f0f0;
-    }
-
-    /* नीचे स्क्रॉल करने का संकेत */
-    .scroll-hint {
-      position: absolute;
-      bottom: 25px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% {
-        transform: translateX(-50%) translateY(0);
-      }
-      40% {
-        transform: translateX(-50%) translateY(-10px);
-      }
-      60% {
-        transform: translateX(-50%) translateY(-5px);
-      }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b0b0d; color: #fff; overflow-x: hidden; }
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
+    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; z-index: 0; }
+    .overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.82)); z-index: 1; }
+    .card { position: relative; z-index: 2; width: 100%; max-width: 520px; background: rgba(20, 20, 24, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 24px; }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    p.sub { color: #d1d5db; font-size: 0.95rem; margin-bottom: 18px; }
+    label { display: block; font-size: 0.9rem; margin: 12px 0 6px; color: #e5e7eb; }
+    select, input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.45); color: #fff; font-size: 1rem; }
+    .btn { display: block; width: 100%; text-align: center; margin-top: 18px; padding: 14px; border-radius: 12px; background: #25D366; color: #08130c; font-weight: 700; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; }
+    .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .showcase video { width: 100%; height: 180px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); }
   </style>
 </head>
 <body>
-
-  <!-- पहला सेक्शन: video2.mp4 (Tailor & Sketch to 3D) -->
-  <section class="video-section active" id="section1">
-    <video autoplay muted loop playsinline>
-      <source src="video2.mp4" type="video/mp4">
-    </video>
+  <section class="hero">
+    <video src="video.mp4" autoplay muted loop playsinline></video>
     <div class="overlay"></div>
-    <div class="content">
-      <h1>Custom 3D Tailoring</h1>
-      <p>From creative sketches to realistic fashion designs crafted with precision.</p>
-      <a href="#section2" class="btn">Explore More</a>
-    </div>
-    <div class="scroll-hint">Scroll Down ↓</div>
-  </section>
+    <div class="card">
+      <h1>Nayab Stitch</h1>
+      <p class="sub">Custom 3D Tailor — ڈیزائن، کوانٹٹی اور آرڈر</p>
 
-  <!-- दूसरा सेक्शन: video.mp4 (3D Shirt / Hoodie) -->
-  <section class="video-section" id="section2">
-    <video autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <div class="overlay"></div>
-    <div class="content">
-      <h1>Premium Apparel</h1>
-      <p>High-quality fabric, sharp detailing, and modern 3D styling.</p>
-      <a href="#section1" class="btn">Back to Top</a>
+      <label for="design">ڈیزائن منتخب کریں</label>
+      <select id="design">
+        <option value="Classic Shalwar Kameez">Classic Shalwar Kameez</option>
+        <option value="Embroidered Kurta">Embroidered Kurta</option>
+        <option value="Bridal / Party Wear">Bridal / Party Wear</option>
+        <option value="Custom Stitch">Custom Stitch</option>
+      </select>
+
+      <label for="qty">کوانٹٹی (سوٹ)</label>
+      <input id="qty" type="number" min="1" value="1" />
+
+      <a id="waBtn" class="btn" href="#" target="_blank" rel="noopener">WhatsApp پر آرڈر کریں</a>
+
+      <div class="showcase">
+        <video src="video.mp4" autoplay muted loop playsinline></video>
+        <video src="video2.mp4" autoplay muted loop playsinline></video>
+      </div>
     </div>
   </section>
 
   <script>
-    // स्क्रॉल करने पर स्मूथ एनीमेशन ट्रिगर करने के लिए
-    const sections = document.querySelectorAll('.video-section');
+    const phone = "923487781767"; // اپنا واٹس ایپ نمبر (بغیر + کے) یہاں لکھیں
+    const designEl = document.getElementById("design");
+    const qtyEl = document.getElementById("qty");
+    const waBtn = document.getElementById("waBtn");
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          const vid = entry.target.querySelector('video');
-          if (vid) vid.play().catch(() => {});
-        } else {
-          entry.target.classList.remove('active');
-        }
-      });
-    }, { threshold: 0.35 });
+    function updateLink() {
+      const qty = Math.max(1, parseInt(qtyEl.value || "1", 10));
+      const msg = `Assalam-o-Alaikum Nayab Stitch, mujhe order dena hai:%0ADesign: ${encodeURIComponent(designEl.value)}%0AQuantity: ${qty}`;
+      waBtn.href = `https://wa.me/${phone}?text=${msg}`;
+    }
 
-    sections.forEach(section => {
-      observer.observe(section);
-    });
+    designEl.addEventListener("change", updateLink);
+    qtyEl.addEventListener("input", updateLink);
+    updateLink();
   </script>
-
 </body>
 </html>
